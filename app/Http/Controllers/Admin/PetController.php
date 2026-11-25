@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Pet;
 use App\Models\User;
+use App\Notifications\PetAdopted;
 use App\Services\PetService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,7 +44,9 @@ class PetController extends Controller
             'last_decay_at' => now(),
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => "{$user->name} now has a cat named {$pet->name}."]);
+        $user->notify(new PetAdopted($pet));
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$user->name} now has a cat named {$pet->name}. We sent them an email."]);
 
         return to_route('admin.pets.show', $pet);
     }

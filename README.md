@@ -6,7 +6,7 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 
 ## How the game works
 
-- Every player has **one cat**. On the first visit the player gives the cat a name.
+- Every player has **one cat**. On the first visit the player gives the cat a name. The player then gets an email with the cat's name, the day it was adopted and how to take care of it. The same email is sent when an admin gives a cat to a player.
 - The cat has four needs, each from 0 to 100: **satiety, happiness, energy and cleanliness**.
 - The needs go down while you are away: every 10 minutes satiety drops by 2 and the other needs by 1. This is calculated when you open the game, so no cron job is needed.
 - There are four care actions:
@@ -83,6 +83,8 @@ Then open http://localhost:8000.
 | Email             | Password | Role                                                |
 | ----------------- | -------- | --------------------------------------------------- |
 | admin@example.com | password | admin, already has a cat named Purik and some items |
+
+Emails are not really sent: with `MAIL_MAILER=log` from `.env.example` they are written to `storage/logs/laravel.log`.
 
 `php artisan storage:link` is needed for the item pictures that the admin uploads. Without it they are saved but not shown.
 

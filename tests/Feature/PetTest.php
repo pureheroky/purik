@@ -3,6 +3,8 @@
 use App\Models\InventoryItem;
 use App\Models\Pet;
 use App\Models\User;
+use App\Notifications\PetAdopted;
+use Illuminate\Support\Facades\Notification;
 use Inertia\Testing\AssertableInertia as Assert;
 
 describe('creating a pet', function () {
@@ -18,6 +20,28 @@ describe('creating a pet', function () {
             'level' => 1,
             'satiety' => 100,
         ]);
+    });
+
+    test('the player gets an email about the new cat', function () {
+        Notification::fake();
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('pet.store'), ['name' => 'Purik']);
+
+        Notification::assertSentTo($user, PetAdopted::class, fn (PetAdopted $notification) => $notification->pet->name === 'Purik');
+    });
+
+    test('the email tells the player about their cat and links to the game', function () {
+        $pet = Pet::factory()->for(User::factory()->create(['name' => 'Bob']))->create(['name' => 'Purik']);
+
+        $mail = (new PetAdopted($pet))->toMail($pet->user);
+
+        expect($mail)
+            ->subject->toBe('Say hi to Purik!')
+            ->greeting->toBe('Hi Bob!')
+            ->actionText->toBe('Visit Purik')
+            ->actionUrl->toBe(route('game'))
+            ->and((string) $mail->render())->toContain('Purik became your cat on '.$pet->created_at->format('j F Y'));
     });
 
     test('a pet needs a name', function () {

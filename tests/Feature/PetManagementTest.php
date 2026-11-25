@@ -2,6 +2,8 @@
 
 use App\Models\Pet;
 use App\Models\User;
+use App\Notifications\PetAdopted;
+use Illuminate\Support\Facades\Notification;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('guests cannot manage cats', function () {
@@ -48,6 +50,7 @@ test('only players without a cat can get a new one', function () {
 });
 
 test('admins can give a cat to a player', function () {
+    Notification::fake();
     $admin = User::factory()->admin()->create();
     $player = User::factory()->create();
 
@@ -59,6 +62,7 @@ test('admins can give a cat to a player', function () {
     $pet = $player->pet()->first();
     $response->assertRedirect(route('admin.pets.show', $pet));
     expect($pet->name)->toBe('Tom');
+    Notification::assertSentTo($player, PetAdopted::class);
 });
 
 test('a player cannot get a second cat', function () {

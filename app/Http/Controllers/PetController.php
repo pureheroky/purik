@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Notifications\PetAdopted;
 use App\Services\PetService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,10 +48,12 @@ class PetController extends Controller
             'name' => ['required', 'string', 'max:50'],
         ]);
 
-        $request->user()->pet()->create([
+        $pet = $request->user()->pet()->create([
             'name' => $validated['name'],
             'last_decay_at' => now(),
         ]);
+
+        $request->user()->notify(new PetAdopted($pet));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "Say hi to {$validated['name']}!"]);
 
