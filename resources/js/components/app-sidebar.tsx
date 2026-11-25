@@ -6,6 +6,7 @@ import {
     LogIn,
     PackagePlus,
     Store,
+    Trophy,
     UserPlus,
     Users,
 } from 'lucide-react';
@@ -21,7 +22,15 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { game, home, inventory, login, register, shop } from '@/routes';
+import {
+    game,
+    home,
+    inventory,
+    leaderboard,
+    login,
+    register,
+    shop,
+} from '@/routes';
 import { index as items } from '@/routes/admin/items';
 import { index as pets } from '@/routes/admin/pets';
 import { index as users } from '@/routes/admin/users';
@@ -43,6 +52,11 @@ const mainNavItems: NavItem[] = [
         href: inventory(),
         icon: Backpack,
     },
+    {
+        title: 'Leaderboard',
+        href: leaderboard(),
+        icon: Trophy,
+    },
 ];
 
 const guestNavItems: NavItem[] = [
@@ -50,6 +64,11 @@ const guestNavItems: NavItem[] = [
         title: 'Shop',
         href: shop(),
         icon: Store,
+    },
+    {
+        title: 'Leaderboard',
+        href: leaderboard(),
+        icon: Trophy,
     },
 ];
 
