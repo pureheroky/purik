@@ -23,19 +23,21 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 - The cat's picture shows its mood. It depends on its lowest need: below 30 the cat is hungry, sad, tired or dirty; at 70 or more it is happy; otherwise it is normal.
 - In the **shop** the player buys items with coins. Bought items go to the **inventory**. Every item raises one need, for example an apple gives +15 satiety. Items can be used from the inventory page or right on the game page.
 - An **admin** can manage the shop: add new items, look at them, change them and delete them.
+- An admin can also manage the players: see their cat and items, give them coins, make them admins, add new accounts and delete accounts. An admin cannot delete their own account or take away their own admin rights from the admin area, so the game never loses its last admin by accident.
 
 ## Pages
 
-| URL                                                               | Page                                                    | Who                   |
-| ----------------------------------------------------------------- | ------------------------------------------------------- | --------------------- |
-| `/`                                                               | Welcome page about the game                             | everyone              |
-| `/login`, `/register`                                             | Log in and sign up                                      | guests                |
-| `/pet/create`                                                     | Name your new cat                                       | players without a cat |
-| `/game`                                                           | The cat, its needs, care actions and the items you own  | players               |
-| `/shop`                                                           | Buy items                                               | players               |
-| `/inventory`                                                      | Use your items on the cat                               | players               |
-| `/admin/items`                                                    | List of shop items (with create, show, edit and delete) | admin only            |
-| `/settings/profile`, `/settings/security`, `/settings/appearance` | Account settings, password and light/dark theme         | players               |
+| URL                                                               | Page                                                                   | Who                   |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------- |
+| `/`                                                               | Welcome page about the game                                            | everyone              |
+| `/login`, `/register`                                             | Log in and sign up                                                     | guests                |
+| `/pet/create`                                                     | Name your new cat                                                      | players without a cat |
+| `/game`                                                           | The cat, its needs, care actions and the items you own                 | players               |
+| `/shop`                                                           | Buy items                                                              | players               |
+| `/inventory`                                                      | Use your items on the cat                                              | players               |
+| `/admin/items`                                                    | List of shop items (with create, show, edit and delete)                | admin only            |
+| `/admin/users`                                                    | Players with their cats and items (with create, show, edit and delete) | admin only            |
+| `/settings/profile`, `/settings/security`, `/settings/appearance` | Account settings, password and light/dark theme                        | players               |
 
 ## Database
 

@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Backpack, Gamepad2, PackagePlus, Store } from 'lucide-react';
+import { Backpack, Gamepad2, PackagePlus, Store, Users } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/sidebar';
 import { game, inventory, shop } from '@/routes';
 import { index as items } from '@/routes/admin/items';
+import { index as users } from '@/routes/admin/users';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -34,17 +35,21 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
-const adminNavItem: NavItem = {
-    title: 'Manage items',
-    href: items(),
-    icon: PackagePlus,
-};
+const adminNavItems: NavItem[] = [
+    {
+        title: 'Manage items',
+        href: items(),
+        icon: PackagePlus,
+    },
+    {
+        title: 'Manage players',
+        href: users(),
+        icon: Users,
+    },
+];
 
 export function AppSidebar() {
     const { auth } = usePage().props;
-    const navItems = auth.user.is_admin
-        ? [...mainNavItems, adminNavItem]
-        : mainNavItems;
 
     return (
         <Sidebar collapsible="icon" variant="inset">
@@ -61,7 +66,10 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={navItems} />
+                <NavMain items={mainNavItems} />
+                {auth.user.is_admin && (
+                    <NavMain label="Admin" items={adminNavItems} />
+                )}
             </SidebarContent>
 
             <SidebarFooter>

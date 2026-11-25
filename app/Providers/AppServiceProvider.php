@@ -28,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
 
         Gate::define('access-admin', fn (User $user) => $user->is_admin);
+
+        Gate::define('delete-user', fn (User $user, User $player) => $user->is_admin && $user->isNot($player));
     }
 
     /**
