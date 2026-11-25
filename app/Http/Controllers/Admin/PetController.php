@@ -37,7 +37,7 @@ class PetController extends Controller
             'user_id.unique' => 'This player already has a cat.',
         ]);
 
-        $user = User::findOrFail($validated['user_id']);
+        $user = User::findOrFail($request->integer('user_id'));
 
         $pet = $user->pet()->create([
             'name' => $validated['name'],
