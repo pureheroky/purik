@@ -17,6 +17,17 @@ test('the shop shows all items', function () {
     );
 });
 
+test('guests can look at the shop before signing up', function () {
+    Item::factory()->count(2)->create();
+
+    $response = $this->get(route('shop'));
+
+    $response->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('shop')
+        ->has('items', 2)
+    );
+});
+
 test('guests cannot buy items', function () {
     $item = Item::factory()->create();
 

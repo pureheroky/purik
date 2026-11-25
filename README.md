@@ -21,7 +21,7 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 - Every action gives **10 XP and 5 coins**. After an action the cat rests for 60 seconds. If the cat does not need an action (the need is already 100), the action is refused and gives nothing.
 - A level needs `level * 50` XP. Every new level gives a bonus of 50 coins.
 - The cat's picture shows its mood. It depends on its lowest need: below 30 the cat is hungry, sad, tired or dirty; at 70 or more it is happy; otherwise it is normal.
-- In the **shop** the player buys items with coins. Bought items go to the **inventory**. Every item raises one need, for example an apple gives +15 satiety. Items can be used from the inventory page or right on the game page.
+- In the **shop** the player buys items with coins. Guests can open the shop too and see what is sold before they sign up, but buying needs an account. Bought items go to the **inventory**. Every item raises one need, for example an apple gives +15 satiety. Items can be used from the inventory page or right on the game page.
 - An **admin** can manage the shop: add new items, look at them, change them and delete them. Every item can get a picture: the admin uploads a PNG, JPG, GIF or WEBP file (up to 1 MB). When the picture is replaced or the item is deleted, the old uploaded file is deleted too.
 - An admin can also manage the players: see their cat and items, give them coins, make them admins, add new accounts and delete accounts. An admin cannot delete their own account or take away their own admin rights from the admin area, so the game never loses its last admin by accident.
 - An admin can manage the cats too: rename a cat with a rude name, refill its needs, give a cat to a player who has none, or delete a cat so its owner can adopt a new one. Before showing or changing a cat, the decay is applied first, so the admin always sees and sets the real current needs.
@@ -34,7 +34,7 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 | `/login`, `/register`                                             | Log in and sign up                                                     | guests                |
 | `/pet/create`                                                     | Name your new cat                                                      | players without a cat |
 | `/game`                                                           | The cat, its needs, care actions and the items you own                 | players               |
-| `/shop`                                                           | Buy items                                                              | players               |
+| `/shop`                                                           | All items for sale. Guests can look, players can buy                   | everyone              |
 | `/inventory`                                                      | Use your items on the cat                                              | players               |
 | `/admin/items`                                                    | List of shop items (with create, show, edit and delete)                | admin only            |
 | `/admin/users`                                                    | Players with their cats and items (with create, show, edit and delete) | admin only            |

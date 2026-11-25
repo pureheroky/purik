@@ -10,6 +10,7 @@ use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('shop', [ShopController::class, 'index'])->name('shop');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('game', [PetController::class, 'show'])->name('game');
@@ -19,7 +20,6 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('pet', [PetController::class, 'update'])->name('pet.update');
     Route::post('pet/action', [PetController::class, 'action'])->name('pet.action');
 
-    Route::get('shop', [ShopController::class, 'index'])->name('shop');
     Route::post('shop/purchase', [ShopController::class, 'purchase'])->name('shop.purchase');
 
     Route::get('inventory', [InventoryController::class, 'index'])->name('inventory');

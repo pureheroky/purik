@@ -3,8 +3,10 @@ import {
     Backpack,
     Cat,
     Gamepad2,
+    LogIn,
     PackagePlus,
     Store,
+    UserPlus,
     Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -19,7 +21,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { game, inventory, shop } from '@/routes';
+import { game, home, inventory, login, register, shop } from '@/routes';
 import { index as items } from '@/routes/admin/items';
 import { index as pets } from '@/routes/admin/pets';
 import { index as users } from '@/routes/admin/users';
@@ -40,6 +42,27 @@ const mainNavItems: NavItem[] = [
         title: 'Inventory',
         href: inventory(),
         icon: Backpack,
+    },
+];
+
+const guestNavItems: NavItem[] = [
+    {
+        title: 'Shop',
+        href: shop(),
+        icon: Store,
+    },
+];
+
+const guestAccountItems: NavItem[] = [
+    {
+        title: 'Log in',
+        href: login(),
+        icon: LogIn,
+    },
+    {
+        title: 'Sign up',
+        href: register(),
+        icon: UserPlus,
     },
 ];
 
@@ -70,7 +93,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={game()}>
+                            <Link href={auth.user ? game() : home()}>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
@@ -79,14 +102,18 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
-                {auth.user.is_admin && (
+                <NavMain items={auth.user ? mainNavItems : guestNavItems} />
+                {auth.user?.is_admin && (
                     <NavMain label="Admin" items={adminNavItems} />
                 )}
             </SidebarContent>
 
             <SidebarFooter>
-                <NavUser />
+                {auth.user ? (
+                    <NavUser />
+                ) : (
+                    <NavMain items={guestAccountItems} />
+                )}
             </SidebarFooter>
         </Sidebar>
     );

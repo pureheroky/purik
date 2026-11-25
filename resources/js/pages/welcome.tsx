@@ -5,7 +5,7 @@ import PetStage from '@/components/game/pet-stage';
 import { Button } from '@/components/ui/button';
 import { EMOTION_TEXT, STATS } from '@/lib/game';
 import type { Emotion } from '@/lib/game';
-import { game, home, login, register } from '@/routes';
+import { game, home, login, register, shop } from '@/routes';
 import type { PetStat } from '@/types';
 
 const EMOTIONS: Emotion[] = [
@@ -75,6 +75,9 @@ export default function Welcome() {
                     </Link>
 
                     <nav className="flex items-center gap-3">
+                        <Button asChild variant="ghost">
+                            <Link href={shop()}>Shop</Link>
+                        </Button>
                         {auth.user ? (
                             <Button asChild>
                                 <Link href={game()}>Play</Link>
