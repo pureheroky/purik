@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
 
         $admin = User::factory()->admin()->create([
             'name' => 'Admin',
-            'email' => 'admin@admin.com',
+            'email' => 'admin@example.com',
         ]);
 
         Pet::factory()->for($admin)->create([

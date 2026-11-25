@@ -75,9 +75,9 @@ Then open http://localhost:8000.
 
 `migrate:fresh --seed` creates the SQLite database, the shop items, an admin and five players with their cats.
 
-| Email           | Password | Role                                                |
-| --------------- | -------- | --------------------------------------------------- |
-| admin@admin.com | password | admin, already has a cat named Purik and some items |
+| Email             | Password | Role                                                |
+| ----------------- | -------- | --------------------------------------------------- |
+| admin@example.com | password | admin, already has a cat named Purik and some items |
 
 For development, `composer run dev` starts the Laravel server and Vite together.
 

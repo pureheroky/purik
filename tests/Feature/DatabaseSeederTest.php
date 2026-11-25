@@ -6,13 +6,13 @@ use Database\Seeders\DatabaseSeeder;
 test('the seeder creates an admin who can log in and play right away', function () {
     $this->seed(DatabaseSeeder::class);
 
-    $admin = User::firstWhere('email', 'admin@admin.com');
+    $admin = User::firstWhere('email', 'admin@example.com');
     expect($admin->is_admin)->toBeTrue()
         ->and($admin->pet)->not->toBeNull()
         ->and($admin->inventoryItems()->count())->toBe(4);
 
     $response = $this->post(route('login.store'), [
-        'email' => 'admin@admin.com',
+        'email' => 'admin@example.com',
         'password' => 'password',
     ]);
 
