@@ -1,5 +1,12 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Backpack, Gamepad2, PackagePlus, Store, Users } from 'lucide-react';
+import {
+    Backpack,
+    Cat,
+    Gamepad2,
+    PackagePlus,
+    Store,
+    Users,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -14,6 +21,7 @@ import {
 } from '@/components/ui/sidebar';
 import { game, inventory, shop } from '@/routes';
 import { index as items } from '@/routes/admin/items';
+import { index as pets } from '@/routes/admin/pets';
 import { index as users } from '@/routes/admin/users';
 import type { NavItem } from '@/types';
 
@@ -45,6 +53,11 @@ const adminNavItems: NavItem[] = [
         title: 'Manage players',
         href: users(),
         icon: Users,
+    },
+    {
+        title: 'Manage cats',
+        href: pets(),
+        icon: Cat,
     },
 ];
 

@@ -24,6 +24,7 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 - In the **shop** the player buys items with coins. Bought items go to the **inventory**. Every item raises one need, for example an apple gives +15 satiety. Items can be used from the inventory page or right on the game page.
 - An **admin** can manage the shop: add new items, look at them, change them and delete them.
 - An admin can also manage the players: see their cat and items, give them coins, make them admins, add new accounts and delete accounts. An admin cannot delete their own account or take away their own admin rights from the admin area, so the game never loses its last admin by accident.
+- An admin can manage the cats too: rename a cat with a rude name, refill its needs, give a cat to a player who has none, or delete a cat so its owner can adopt a new one. Before showing or changing a cat, the decay is applied first, so the admin always sees and sets the real current needs.
 
 ## Pages
 
@@ -37,6 +38,7 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 | `/inventory`                                                      | Use your items on the cat                                              | players               |
 | `/admin/items`                                                    | List of shop items (with create, show, edit and delete)                | admin only            |
 | `/admin/users`                                                    | Players with their cats and items (with create, show, edit and delete) | admin only            |
+| `/admin/pets`                                                     | All cats with their owners (with create, show, edit and delete)        | admin only            |
 | `/settings/profile`, `/settings/security`, `/settings/appearance` | Account settings, password and light/dark theme                        | players               |
 
 ## Database

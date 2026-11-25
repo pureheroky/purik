@@ -1,6 +1,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import ItemImage from '@/components/shop/item-image';
 import { Button } from '@/components/ui/button';
+import { show as showPet } from '@/routes/admin/pets';
 import { destroy, edit, index } from '@/routes/admin/users';
 import type { InventoryItem, Pet, User } from '@/types';
 
@@ -50,9 +51,16 @@ export default function ShowUser({ user }: { user: Player }) {
                         </dd>
                         <dt className="text-muted-foreground">Cat</dt>
                         <dd className="font-semibold">
-                            {user.pet
-                                ? `${user.pet.name} (level ${user.pet.level})`
-                                : 'no cat yet'}
+                            {user.pet ? (
+                                <Link
+                                    href={showPet(user.pet)}
+                                    className="hover:underline"
+                                >
+                                    {user.pet.name} (level {user.pet.level})
+                                </Link>
+                            ) : (
+                                'no cat yet'
+                            )}
                         </dd>
                     </dl>
 

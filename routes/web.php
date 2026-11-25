@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ItemController;
+use App\Http\Controllers\Admin\PetController as AdminPetController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InventoryController;
@@ -28,6 +29,7 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('items', ItemController::class);
     Route::resource('users', UserController::class);
+    Route::resource('pets', AdminPetController::class);
 });
 
 require __DIR__.'/settings.php';

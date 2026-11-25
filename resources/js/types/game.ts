@@ -12,6 +12,7 @@ export type Pet = {
     energy: number;
     cleanliness: number;
     last_action_at: string | null;
+    created_at: string;
 };
 
 export type Item = {

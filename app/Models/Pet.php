@@ -26,7 +26,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $updated_at
  * @property-read User $user
  */
-#[Fillable(['name', 'last_decay_at'])]
+#[Fillable(['name', 'satiety', 'happiness', 'energy', 'cleanliness', 'last_decay_at'])]
 class Pet extends Model
 {
     /** @use HasFactory<PetFactory> */
