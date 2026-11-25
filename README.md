@@ -53,7 +53,7 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 
 ![Database diagram](database/schema.png)
 
-- **users**: the players. `coins` is the player's money and `is_admin` marks the admin who can manage the shop.
+- **users**: the players. `coins` is the player's money and `is_admin` marks the admins who can open the admin area (items, players and cats).
 - **pets**: the cats. `user_id` is unique, so every user has at most one cat (users 1-1 pets).
 - **items**: everything that is sold in the shop. `effect_stat` is the need the item raises and `effect_value` is by how much.
 - **inventory_items**: which items a user has and how many (`quantity`). A user has many inventory rows and an item can be in many inventories (users 1-N inventory_items, items 1-N inventory_items). The pair `user_id` + `item_id` is unique, so buying the same item again only raises the quantity.
@@ -86,7 +86,7 @@ php artisan serve
 
 Then open http://localhost:8000.
 
-`migrate:fresh --seed` creates the SQLite database, the shop items, an admin and five players with their cats.
+`migrate:fresh --seed` creates the SQLite database (on the first run Laravel asks whether to create `database/database.sqlite`, answer yes), the shop items, an admin and five players with their cats.
 
 | Email             | Password | Role                                                |
 | ----------------- | -------- | --------------------------------------------------- |
@@ -106,15 +106,17 @@ php artisan test
 
 ## Where to find things
 
-| What                                                 | Where                                                                                                                         |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Routes                                               | `routes/web.php`, `routes/settings.php`                                                                                       |
-| Controllers                                          | `app/Http/Controllers` (`PetController`, `ShopController`, `InventoryController`), admin area in `app/Http/Controllers/Admin` |
-| Game rules (decay, actions, XP, buying, using items) | `app/Services`                                                                                                                |
-| Models                                               | `app/Models`                                                                                                                  |
-| Migrations, factories, seeders                       | `database/`                                                                                                                   |
-| Who can open the admin area                          | `app/Providers/AppServiceProvider.php` (`access-admin` gate)                                                                  |
-| Pages                                                | `resources/js/pages`                                                                                                          |
-| Game components (stats, actions, cat)                | `resources/js/components/game`                                                                                                |
-| Layout with the sidebar                              | `resources/js/layouts/app-layout.tsx`, `resources/js/components/app-sidebar.tsx`                                              |
-| Pictures                                             | `public/images` (drawn by me), `storage/app/public/items` (uploaded by the admin)                                             |
+| What                                                 | Where                                                                                                                                                                                                                          |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Routes                                               | `routes/web.php`, `routes/settings.php`                                                                                                                                                                                        |
+| Controllers                                          | `app/Http/Controllers` (`HomeController`, `PetController`, `ShopController`, `InventoryController`, `LeaderboardController`), admin area in `app/Http/Controllers/Admin` (`ItemController`, `UserController`, `PetController`) |
+| Game rules (decay, actions, XP, buying, using items) | `app/Services`                                                                                                                                                                                                                 |
+| Models                                               | `app/Models`                                                                                                                                                                                                                   |
+| Migrations, factories, seeders                       | `database/`                                                                                                                                                                                                                    |
+| Tests                                                | `tests/Feature`                                                                                                                                                                                                                |
+| Who can do what                                      | `app/Providers/AppServiceProvider.php` (`access-admin` and `delete-user` gates)                                                                                                                                                |
+| Emails                                               | `app/Notifications` (`PetAdopted`, the email about a new cat)                                                                                                                                                                  |
+| Pages                                                | `resources/js/pages`                                                                                                                                                                                                           |
+| Game components (stats, actions, cat)                | `resources/js/components/game`                                                                                                                                                                                                 |
+| Layout with the sidebar                              | `resources/js/layouts/app-layout.tsx`, `resources/js/components/app-sidebar.tsx`                                                                                                                                               |
+| Pictures                                             | `public/images` (drawn by me), `storage/app/public/items` (uploaded by the admin)                                                                                                                                              |
