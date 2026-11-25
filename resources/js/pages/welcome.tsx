@@ -2,11 +2,12 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import AppLogo from '@/components/app-logo';
 import PetStage from '@/components/game/pet-stage';
+import ItemImage from '@/components/shop/item-image';
 import { Button } from '@/components/ui/button';
 import { EMOTION_TEXT, STATS } from '@/lib/game';
 import type { Emotion } from '@/lib/game';
-import { game, home, login, register, shop } from '@/routes';
-import type { PetStat } from '@/types';
+import { game, home, leaderboard, login, register, shop } from '@/routes';
+import type { Item, PetStat } from '@/types';
 
 const EMOTIONS: Emotion[] = [
     'happy',
@@ -40,18 +41,13 @@ const CARE_ACTIONS: { name: string; stat: PetStat; text: string }[] = [
     },
 ];
 
-const SHOP_ITEMS = [
-    'apple',
-    'steak',
-    'ball',
-    'teddy-bear',
-    'soap',
-    'shampoo',
-    'vitamins',
-    'energy-drink',
-];
-
-export default function Welcome() {
+export default function Welcome({
+    items,
+    petsCount,
+}: {
+    items: Pick<Item, 'id' | 'name' | 'image_path'>[];
+    petsCount: number;
+}) {
     const { auth } = usePage().props;
     const [emotionIndex, setEmotionIndex] = useState(0);
     const emotion = EMOTIONS[emotionIndex];
@@ -106,6 +102,19 @@ export default function Welcome() {
                                 baths. Its needs grow while you are away, so
                                 come back and check on it.
                             </p>
+                            {petsCount > 0 && (
+                                <p className="font-semibold">
+                                    {petsCount}{' '}
+                                    {petsCount === 1 ? 'cat has' : 'cats have'}{' '}
+                                    been adopted so far.{' '}
+                                    <Link
+                                        href={leaderboard()}
+                                        className="underline underline-offset-4"
+                                    >
+                                        See the best ones
+                                    </Link>
+                                </p>
+                            )}
 
                             <div className="flex flex-wrap gap-4">
                                 {auth.user ? (
@@ -192,16 +201,21 @@ export default function Welcome() {
                                 Spend your coins on snacks, toys, soap and
                                 energy drinks when your cat needs a quick boost.
                             </p>
+                            <Link
+                                href={shop()}
+                                className="inline-block font-semibold underline underline-offset-4"
+                            >
+                                Look inside the shop
+                            </Link>
                         </div>
 
                         <div className="overflow-hidden rounded-lg bg-card pixel-box">
                             <div className="grid grid-cols-4 gap-4 p-6 sm:grid-cols-8">
-                                {SHOP_ITEMS.map((item) => (
-                                    <img
-                                        key={item}
-                                        src={`/images/items/${item}.png`}
-                                        alt=""
-                                        className="mx-auto size-16 pixelated"
+                                {items.map((item) => (
+                                    <ItemImage
+                                        key={item.id}
+                                        item={item}
+                                        className="mx-auto size-16"
                                     />
                                 ))}
                             </div>

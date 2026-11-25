@@ -5,7 +5,7 @@ export default function ItemImage({
     item,
     className,
 }: {
-    item: Item;
+    item: Pick<Item, 'name' | 'image_path'>;
     className?: string;
 }) {
     if (!item.image_path) {

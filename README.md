@@ -29,19 +29,24 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 
 ## Pages
 
-| URL                                                               | Page                                                                   | Who                   |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------- |
-| `/`                                                               | Welcome page about the game                                            | everyone              |
-| `/login`, `/register`                                             | Log in and sign up                                                     | guests                |
-| `/pet/create`                                                     | Name your new cat                                                      | players without a cat |
-| `/game`                                                           | The cat, its needs, care actions and the items you own                 | players               |
-| `/shop`                                                           | All items for sale. Guests can look, players can buy                   | everyone              |
-| `/leaderboard`                                                    | The ten cats with the highest level and their owners                   | everyone              |
-| `/inventory`                                                      | Use your items on the cat                                              | players               |
-| `/admin/items`                                                    | List of shop items (with create, show, edit and delete)                | admin only            |
-| `/admin/users`                                                    | Players with their cats and items (with create, show, edit and delete) | admin only            |
-| `/admin/pets`                                                     | All cats with their owners (with create, show, edit and delete)        | admin only            |
-| `/settings/profile`, `/settings/security`, `/settings/appearance` | Account settings, password and light/dark theme                        | players               |
+| URL                                                               | Page                                                                           | Who                   |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------- |
+| `/`                                                               | Welcome page about the game with the shop items and the number of adopted cats | everyone              |
+| `/login`, `/register`                                             | Log in and sign up                                                             | guests                |
+| `/pet/create`                                                     | Name your new cat                                                              | players without a cat |
+| `/game`                                                           | The cat, its needs, care actions and the items you own                         | players               |
+| `/shop`                                                           | All items for sale. Guests can look, players can buy                           | everyone              |
+| `/leaderboard`                                                    | The ten cats with the highest level and their owners                           | everyone              |
+| `/inventory`                                                      | Use your items on the cat                                                      | players               |
+| `/admin/items`                                                    | List of shop items (with create, show, edit and delete)                        | admin only            |
+| `/admin/users`                                                    | Players with their cats and items (with create, show, edit and delete)         | admin only            |
+| `/admin/pets`                                                     | All cats with their owners (with create, show, edit and delete)                | admin only            |
+| `/settings/profile`, `/settings/security`, `/settings/appearance` | Account settings, password and light/dark theme                                | players               |
+
+## Caching
+
+- The **welcome page** is the page every visitor opens first, so its data (the shop items and the number of adopted cats) is cached. The cache is cleared when an item is added, changed or deleted, or when a cat is adopted or deleted, so the page is never out of date. Care actions do not clear it, because they do not change anything on the welcome page.
+- The **leaderboard** is cached for 10 minutes. It changes after almost every care action, so clearing it every time would make the cache useless.
 
 ## Database
 

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * @property int $id
@@ -35,6 +36,16 @@ class Pet extends Model
     public const MAX_STAT = 100;
 
     public const STATS = ['satiety', 'happiness', 'energy', 'cleanliness'];
+
+    /**
+     * The welcome page shows how many cats were adopted, so its cache is cleared when a cat comes or goes.
+     * It is not cleared on every care action, because those do not change the welcome page.
+     */
+    protected static function booted(): void
+    {
+        static::created(fn () => Cache::forget('welcome'));
+        static::deleted(fn () => Cache::forget('welcome'));
+    }
 
     /**
      * Get the attributes that should be cast.
