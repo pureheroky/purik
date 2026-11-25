@@ -22,7 +22,7 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 - A level needs `level * 50` XP. Every new level gives a bonus of 50 coins.
 - The cat's picture shows its mood. It depends on its lowest need: below 30 the cat is hungry, sad, tired or dirty; at 70 or more it is happy; otherwise it is normal.
 - In the **shop** the player buys items with coins. Bought items go to the **inventory**. Every item raises one need, for example an apple gives +15 satiety. Items can be used from the inventory page or right on the game page.
-- An **admin** can manage the shop: add new items, look at them, change them and delete them.
+- An **admin** can manage the shop: add new items, look at them, change them and delete them. Every item can get a picture: the admin uploads a PNG, JPG, GIF or WEBP file (up to 1 MB). When the picture is replaced or the item is deleted, the old uploaded file is deleted too.
 - An admin can also manage the players: see their cat and items, give them coins, make them admins, add new accounts and delete accounts. An admin cannot delete their own account or take away their own admin rights from the admin area, so the game never loses its last admin by accident.
 - An admin can manage the cats too: rename a cat with a rude name, refill its needs, give a cat to a player who has none, or delete a cat so its owner can adopt a new one. Before showing or changing a cat, the decay is applied first, so the admin always sees and sets the real current needs.
 
@@ -70,6 +70,7 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
+php artisan storage:link
 php artisan migrate:fresh --seed
 npm run build
 php artisan serve
@@ -82,6 +83,8 @@ Then open http://localhost:8000.
 | Email             | Password | Role                                                |
 | ----------------- | -------- | --------------------------------------------------- |
 | admin@example.com | password | admin, already has a cat named Purik and some items |
+
+`php artisan storage:link` is needed for the item pictures that the admin uploads. Without it they are saved but not shown.
 
 For development, `composer run dev` starts the Laravel server and Vite together.
 
@@ -104,4 +107,4 @@ php artisan test
 | Pages                                                | `resources/js/pages`                                                                                                          |
 | Game components (stats, actions, cat)                | `resources/js/components/game`                                                                                                |
 | Layout with the sidebar                              | `resources/js/layouts/app-layout.tsx`, `resources/js/components/app-sidebar.tsx`                                              |
-| Pictures                                             | `public/images`                                                                                                               |
+| Pictures                                             | `public/images` (drawn by me), `storage/app/public/items` (uploaded by the admin)                                             |

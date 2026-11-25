@@ -7,6 +7,9 @@ use App\Models\Item;
 use App\Models\Pet;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -34,8 +37,12 @@ class ItemController extends Controller
             'price' => ['required', 'integer', 'min:1', 'max:1000'],
             'effect_stat' => ['required', Rule::in(Pet::STATS)],
             'effect_value' => ['required', 'integer', 'min:1', 'max:100'],
-            'image_path' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,gif,webp', 'max:1024'],
         ]);
+
+        if ($request->hasFile('image')) {
+            $validated['image_path'] = $this->storeImage($request->file('image'));
+        }
 
         $item = Item::create($validated);
 
@@ -68,8 +75,13 @@ class ItemController extends Controller
             'price' => ['required', 'integer', 'min:1', 'max:1000'],
             'effect_stat' => ['required', Rule::in(Pet::STATS)],
             'effect_value' => ['required', 'integer', 'min:1', 'max:100'],
-            'image_path' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,gif,webp', 'max:1024'],
         ]);
+
+        if ($request->hasFile('image')) {
+            $this->deleteImage($item);
+            $validated['image_path'] = $this->storeImage($request->file('image'));
+        }
 
         $item->update($validated);
 
@@ -81,9 +93,25 @@ class ItemController extends Controller
     public function destroy(Item $item): RedirectResponse
     {
         $item->delete();
+        $this->deleteImage($item);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$item->name} was removed from the shop."]);
 
         return to_route('admin.items.index');
+    }
+
+    private function storeImage(UploadedFile $image): string
+    {
+        return '/storage/'.$image->store('items', 'public');
+    }
+
+    /**
+     * Only uploaded pictures are deleted. The pictures of the seeded items live in public/images.
+     */
+    private function deleteImage(Item $item): void
+    {
+        if ($item->image_path !== null && str_starts_with($item->image_path, '/storage/')) {
+            Storage::disk('public')->delete(Str::after($item->image_path, '/storage/'));
+        }
     }
 }

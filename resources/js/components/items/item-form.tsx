@@ -1,5 +1,6 @@
 import { Form } from '@inertiajs/react';
 import InputError from '@/components/input-error';
+import ItemImage from '@/components/shop/item-image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -23,7 +24,7 @@ export default function ItemForm({
 }) {
     return (
         <Form {...form} className="space-y-5 rounded-lg bg-card p-6 pixel-box">
-            {({ processing, errors }) => (
+            {({ processing, progress, errors }) => (
                 <>
                     <div className="grid gap-2">
                         <Label htmlFor="name">Name</Label>
@@ -116,16 +117,35 @@ export default function ItemForm({
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="image_path">Picture</Label>
+                        <Label htmlFor="image">Picture</Label>
+                        {item?.image_path && (
+                            <div className="flex items-center gap-3">
+                                <ItemImage item={item} className="size-12" />
+                                <span className="text-sm text-muted-foreground">
+                                    Choose a new file to replace this picture.
+                                </span>
+                            </div>
+                        )}
                         <Input
-                            id="image_path"
-                            name="image_path"
-                            defaultValue={item?.image_path ?? ''}
-                            placeholder="/images/items/apple.png"
-                            maxLength={255}
+                            id="image"
+                            name="image"
+                            type="file"
+                            accept="image/png,image/jpeg,image/gif,image/webp"
                         />
-                        <InputError message={errors.image_path} />
+                        <p className="text-xs text-muted-foreground">
+                            PNG, JPG, GIF or WEBP, up to 1 MB. A small square
+                            PNG looks best next to the other pixel art.
+                        </p>
+                        <InputError message={errors.image} />
                     </div>
+
+                    {progress && (
+                        <progress
+                            value={progress.percentage}
+                            max="100"
+                            className="w-full"
+                        />
+                    )}
 
                     <Button disabled={processing}>{submitLabel}</Button>
                 </>
