@@ -43,10 +43,11 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 | `/admin/pets`                                                     | All cats with their owners (with create, show, edit and delete)                | admin only            |
 | `/settings/profile`, `/settings/security`, `/settings/appearance` | Account settings, password and light/dark theme                                | players               |
 
-## Caching
+## Performance
 
 - The **welcome page** is the page every visitor opens first, so its data (the shop items and the number of adopted cats) is cached. The cache is cleared when an item is added, changed or deleted, or when a cat is adopted or deleted, so the page is never out of date. Care actions do not clear it, because they do not change anything on the welcome page.
 - The **leaderboard** is cached for 10 minutes. It changes after almost every care action, so clearing it every time would make the cache useless.
+- **No N+1 queries.** Every list loads its relations with `with()` (cats with their owners, players with their cats, inventories with their items). Lazy loading is turned off outside production with `Model::preventLazyLoading()`, so a forgotten `with()` throws an error in development and in the tests instead of quietly making the app slower.
 
 ## Database
 
