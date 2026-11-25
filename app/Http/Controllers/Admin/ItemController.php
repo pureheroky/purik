@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\Item;
 use App\Models\Pet;
 use Illuminate\Http\RedirectResponse;
@@ -14,14 +15,14 @@ class ItemController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('items/index', [
+        return Inertia::render('admin/items/index', [
             'items' => Item::orderBy('id')->get(),
         ]);
     }
 
     public function create(): Response
     {
-        return Inertia::render('items/create');
+        return Inertia::render('admin/items/create');
     }
 
     public function store(Request $request): RedirectResponse
@@ -40,12 +41,12 @@ class ItemController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$item->name} was added to the shop."]);
 
-        return to_route('items.show', $item);
+        return to_route('admin.items.show', $item);
     }
 
     public function show(Item $item): Response
     {
-        return Inertia::render('items/show', [
+        return Inertia::render('admin/items/show', [
             'item' => $item,
             'ownersCount' => $item->inventoryItems()->count(),
         ]);
@@ -53,7 +54,7 @@ class ItemController extends Controller
 
     public function edit(Item $item): Response
     {
-        return Inertia::render('items/edit', [
+        return Inertia::render('admin/items/edit', [
             'item' => $item,
         ]);
     }
@@ -74,7 +75,7 @@ class ItemController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$item->name} was saved."]);
 
-        return to_route('items.show', $item);
+        return to_route('admin.items.show', $item);
     }
 
     public function destroy(Item $item): RedirectResponse
@@ -83,6 +84,6 @@ class ItemController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$item->name} was removed from the shop."]);
 
-        return to_route('items.index');
+        return to_route('admin.items.index');
     }
 }

@@ -27,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
 
-        Gate::define('manage-items', fn (User $user) => $user->is_admin);
+        Gate::define('access-admin', fn (User $user) => $user->is_admin);
     }
 
     /**

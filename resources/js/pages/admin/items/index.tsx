@@ -2,7 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import ItemImage from '@/components/shop/item-image';
 import { Button } from '@/components/ui/button';
 import { STATS } from '@/lib/game';
-import { create, edit, index, show } from '@/routes/items';
+import { create, edit, index, show } from '@/routes/admin/items';
 import type { Item } from '@/types';
 
 export default function ItemsIndex({ items }: { items: Item[] }) {

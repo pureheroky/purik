@@ -6,7 +6,7 @@ use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('guests cannot manage items', function () {
-    $response = $this->get(route('items.index'));
+    $response = $this->get(route('admin.items.index'));
 
     $response->assertRedirect(route('login'));
 });
@@ -15,7 +15,7 @@ test('players who are not admins cannot manage items', function () {
     $player = User::factory()->create();
     $item = Item::factory()->create();
 
-    $response = $this->actingAs($player)->delete(route('items.destroy', $item));
+    $response = $this->actingAs($player)->delete(route('admin.items.destroy', $item));
 
     $response->assertForbidden();
     $this->assertModelExists($item);
@@ -25,10 +25,10 @@ test('admins see all items', function () {
     $admin = User::factory()->admin()->create();
     Item::factory()->count(3)->create();
 
-    $response = $this->actingAs($admin)->get(route('items.index'));
+    $response = $this->actingAs($admin)->get(route('admin.items.index'));
 
     $response->assertOk()->assertInertia(fn (Assert $page) => $page
-        ->component('items/index')
+        ->component('admin/items/index')
         ->has('items', 3)
     );
 });
@@ -36,15 +36,15 @@ test('admins see all items', function () {
 test('admins can open the new item page', function () {
     $admin = User::factory()->admin()->create();
 
-    $response = $this->actingAs($admin)->get(route('items.create'));
+    $response = $this->actingAs($admin)->get(route('admin.items.create'));
 
-    $response->assertOk()->assertInertia(fn (Assert $page) => $page->component('items/create'));
+    $response->assertOk()->assertInertia(fn (Assert $page) => $page->component('admin/items/create'));
 });
 
 test('admins can add an item to the shop', function () {
     $admin = User::factory()->admin()->create();
 
-    $response = $this->actingAs($admin)->post(route('items.store'), [
+    $response = $this->actingAs($admin)->post(route('admin.items.store'), [
         'name' => 'Fish',
         'description' => 'Fresh from the river.',
         'category' => 'food',
@@ -55,7 +55,7 @@ test('admins can add an item to the shop', function () {
     ]);
 
     $item = Item::firstWhere('name', 'Fish');
-    $response->assertRedirect(route('items.show', $item));
+    $response->assertRedirect(route('admin.items.show', $item));
     $this->assertDatabaseHas('items', [
         'name' => 'Fish',
         'category' => 'food',
@@ -69,7 +69,7 @@ test('admins can add an item to the shop', function () {
 test('an item with wrong values is not added', function () {
     $admin = User::factory()->admin()->create();
 
-    $response = $this->actingAs($admin)->post(route('items.store'), [
+    $response = $this->actingAs($admin)->post(route('admin.items.store'), [
         'name' => '',
         'description' => '',
         'category' => 'weapon',
@@ -94,10 +94,10 @@ test('the item page shows how many players own the item', function () {
     $item = Item::factory()->create();
     InventoryItem::factory()->count(2)->for($item)->create();
 
-    $response = $this->actingAs($admin)->get(route('items.show', $item));
+    $response = $this->actingAs($admin)->get(route('admin.items.show', $item));
 
     $response->assertOk()->assertInertia(fn (Assert $page) => $page
-        ->component('items/show')
+        ->component('admin/items/show')
         ->where('item.id', $item->id)
         ->where('ownersCount', 2)
     );
@@ -107,10 +107,10 @@ test('admins can open the edit page of an item', function () {
     $admin = User::factory()->admin()->create();
     $item = Item::factory()->create();
 
-    $response = $this->actingAs($admin)->get(route('items.edit', $item));
+    $response = $this->actingAs($admin)->get(route('admin.items.edit', $item));
 
     $response->assertOk()->assertInertia(fn (Assert $page) => $page
-        ->component('items/edit')
+        ->component('admin/items/edit')
         ->where('item.id', $item->id)
     );
 });
@@ -119,12 +119,12 @@ test('admins can change an item', function () {
     $admin = User::factory()->admin()->create();
     $item = Item::factory()->create(['name' => 'Apple', 'price' => 10]);
 
-    $response = $this->actingAs($admin)->put(route('items.update', $item), Item::factory()->raw([
+    $response = $this->actingAs($admin)->put(route('admin.items.update', $item), Item::factory()->raw([
         'name' => 'Golden apple',
         'price' => 30,
     ]));
 
-    $response->assertRedirect(route('items.show', $item));
+    $response->assertRedirect(route('admin.items.show', $item));
     expect($item->fresh())
         ->name->toBe('Golden apple')
         ->price->toBe(30);
@@ -134,7 +134,7 @@ test('an item cannot be changed to wrong values', function () {
     $admin = User::factory()->admin()->create();
     $item = Item::factory()->create(['price' => 10]);
 
-    $response = $this->actingAs($admin)->put(route('items.update', $item), Item::factory()->raw([
+    $response = $this->actingAs($admin)->put(route('admin.items.update', $item), Item::factory()->raw([
         'price' => -5,
     ]));
 
@@ -147,9 +147,9 @@ test('deleting an item also removes it from the inventories', function () {
     $item = Item::factory()->create();
     $inventoryItem = InventoryItem::factory()->for($item)->create();
 
-    $response = $this->actingAs($admin)->delete(route('items.destroy', $item));
+    $response = $this->actingAs($admin)->delete(route('admin.items.destroy', $item));
 
-    $response->assertRedirect(route('items.index'));
+    $response->assertRedirect(route('admin.items.index'));
     $this->assertModelMissing($item);
     $this->assertModelMissing($inventoryItem);
 });

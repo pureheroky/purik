@@ -13,7 +13,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { game, inventory, shop } from '@/routes';
-import { index as items } from '@/routes/items';
+import { index as items } from '@/routes/admin/items';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [

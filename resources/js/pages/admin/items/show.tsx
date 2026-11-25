@@ -1,7 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import ItemCard from '@/components/shop/item-card';
 import { Button } from '@/components/ui/button';
-import { destroy, edit, index } from '@/routes/items';
+import { destroy, edit, index } from '@/routes/admin/items';
 import type { Item } from '@/types';
 
 export default function ShowItem({

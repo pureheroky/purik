@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import ItemForm from '@/components/items/item-form';
-import { create, index, store } from '@/routes/items';
+import { create, index, store } from '@/routes/admin/items';
 
 export default function CreateItem() {
     return (

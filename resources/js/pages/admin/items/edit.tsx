@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import ItemForm from '@/components/items/item-form';
-import { index, update } from '@/routes/items';
+import { index, update } from '@/routes/admin/items';
 import type { Item } from '@/types';
 
 export default function EditItem({ item }: { item: Item }) {

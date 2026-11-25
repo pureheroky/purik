@@ -34,7 +34,7 @@ All the pictures (the cat, its moods, the items and the icons) are pixel art tha
 | `/game`                                                           | The cat, its needs, care actions and the items you own  | players               |
 | `/shop`                                                           | Buy items                                               | players               |
 | `/inventory`                                                      | Use your items on the cat                               | players               |
-| `/items`                                                          | List of shop items (with create, show, edit and delete) | admin only            |
+| `/admin/items`                                                    | List of shop items (with create, show, edit and delete) | admin only            |
 | `/settings/profile`, `/settings/security`, `/settings/appearance` | Account settings, password and light/dark theme         | players               |
 
 ## Database
@@ -89,15 +89,15 @@ php artisan test
 
 ## Where to find things
 
-| What                                                 | Where                                                                                               |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Routes                                               | `routes/web.php`, `routes/settings.php`                                                             |
-| Controllers                                          | `app/Http/Controllers` (`PetController`, `ShopController`, `InventoryController`, `ItemController`) |
-| Game rules (decay, actions, XP, buying, using items) | `app/Services`                                                                                      |
-| Models                                               | `app/Models`                                                                                        |
-| Migrations, factories, seeders                       | `database/`                                                                                         |
-| Who can manage items                                 | `app/Providers/AppServiceProvider.php` (`manage-items` gate)                                        |
-| Pages                                                | `resources/js/pages`                                                                                |
-| Game components (stats, actions, cat)                | `resources/js/components/game`                                                                      |
-| Layout with the sidebar                              | `resources/js/layouts/app-layout.tsx`, `resources/js/components/app-sidebar.tsx`                    |
-| Pictures                                             | `public/images`                                                                                     |
+| What                                                 | Where                                                                                                                         |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Routes                                               | `routes/web.php`, `routes/settings.php`                                                                                       |
+| Controllers                                          | `app/Http/Controllers` (`PetController`, `ShopController`, `InventoryController`), admin area in `app/Http/Controllers/Admin` |
+| Game rules (decay, actions, XP, buying, using items) | `app/Services`                                                                                                                |
+| Models                                               | `app/Models`                                                                                                                  |
+| Migrations, factories, seeders                       | `database/`                                                                                                                   |
+| Who can open the admin area                          | `app/Providers/AppServiceProvider.php` (`access-admin` gate)                                                                  |
+| Pages                                                | `resources/js/pages`                                                                                                          |
+| Game components (stats, actions, cat)                | `resources/js/components/game`                                                                                                |
+| Layout with the sidebar                              | `resources/js/layouts/app-layout.tsx`, `resources/js/components/app-sidebar.tsx`                                              |
+| Pictures                                             | `public/images`                                                                                                               |

@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\ItemController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InventoryController;
-use App\Http\Controllers\ItemController;
 use App\Http\Controllers\PetController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
@@ -22,8 +22,10 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('inventory', [InventoryController::class, 'index'])->name('inventory');
     Route::post('inventory/apply', [InventoryController::class, 'apply'])->name('inventory.apply');
+});
 
-    Route::resource('items', ItemController::class)->middleware('can:manage-items');
+Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('items', ItemController::class);
 });
 
 require __DIR__.'/settings.php';
