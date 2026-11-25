@@ -1,6 +1,7 @@
-import { Head, usePage } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { cn } from '@/lib/utils';
 import { leaderboard } from '@/routes';
+import { show } from '@/routes/pets';
 
 type LeaderboardPet = {
     id: number;
@@ -31,8 +32,9 @@ export default function Leaderboard({
                     </h1>
                     <p className="text-muted-foreground">
                         The ten cats with the highest level. Every care action
-                        gives XP, so the best looked after cats are on top. The
-                        list is updated every {cacheMinutes} minutes.
+                        gives XP, so the best looked after cats are on top.
+                        Click a cat to see how it is doing right now. The list
+                        is updated every {cacheMinutes} minutes.
                     </p>
                 </header>
 
@@ -73,8 +75,13 @@ export default function Leaderboard({
                                         <td className="p-3 font-pixel text-lg font-bold">
                                             {index + 1}
                                         </td>
-                                        <td className="p-3 font-semibold">
-                                            {pet.name}
+                                        <td className="p-3">
+                                            <Link
+                                                href={show(pet)}
+                                                className="font-semibold hover:underline"
+                                            >
+                                                {pet.name}
+                                            </Link>
                                         </td>
                                         <td className="p-3">
                                             {pet.owner_name}{' '}
